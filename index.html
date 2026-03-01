@@ -1,0 +1,1833 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pink & Peaceful Journey ✦ A Cozy Healing Space</title>
+  <style>
+    :root{
+      --bg1:#fff7fb;
+      --bg2:#ffe9f4;
+      --pink:#ff5fa2;
+      --pink2:#ff8fbe;
+      --rose:#ff3f8f;
+      --text:#3b2b33;
+      --muted:#6b4a5a;
+      --card:#ffffffcc;
+      --border:#ffd0e4;
+      --shadow: 0 18px 40px rgba(255, 95, 162, .16);
+      --shadow2: 0 10px 25px rgba(59,43,51,.08);
+      --radius: 22px;
+      --ok:#34b27a;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 900px at 15% 10%, #ffffff 0%, var(--bg1) 35%, var(--bg2) 100%),
+        radial-gradient(900px 700px at 85% 20%, #ffffff 0%, #ffe2f0 45%, #ffd6ea 100%);
+      overflow-x:hidden;
+    }
+
+    /* Soft floating sparkles */
+    .sparkles{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.55;
+      filter: blur(.2px);
+      z-index:0;
+    }
+    .sparkle{
+      position:absolute;
+      width:10px; height:10px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff 0%, #fff 22%, rgba(255,95,162,.55) 55%, rgba(255,95,162,0) 70%);
+      animation: floatUp linear infinite;
+      opacity:.6;
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(20px) scale(.8); }
+      to{ transform: translateY(-120vh) scale(1.1); }
+    }
+
+    /* Layout */
+    .wrap{
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      padding: 18px 12px 28px;
+      position:relative;
+      z-index:1;
+    }
+    .shell{
+      width:min(980px, 100%);
+      position:relative;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+      padding: 4px 4px;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      user-select:none;
+      min-width:0;
+    }
+    .logo{
+      width:46px; height:46px;
+      border-radius:18px;
+      background: linear-gradient(145deg, #fff, #ffd6ea);
+      box-shadow: var(--shadow2);
+      display:grid; place-items:center;
+      border:1px solid var(--border);
+      position:relative;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: radial-gradient(circle at 40% 40%, rgba(255,95,162,.35), rgba(255,95,162,0) 70%);
+      transform: rotate(18deg);
+    }
+    .logo span{
+      position:relative;
+      font-size:22px;
+      color:var(--rose);
+    }
+    .titleblock{
+      display:flex; flex-direction:column; line-height:1.05;
+      min-width:0;
+    }
+    .titleblock .t{
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:15px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .titleblock .s{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:3px;
+    }
+
+    .top-actions{
+      display:flex; align-items:center; gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 8px 20px rgba(255,95,162,.08);
+      font-size:12px;
+      color:var(--muted);
+      user-select:none;
+    }
+    .chip b{ color:var(--text); }
+
+    .btn{
+      appearance:none;
+      border:0;
+      padding: 11px 14px;
+      border-radius: 999px;
+      font-weight:750;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      display:inline-flex; align-items:center; gap:8px;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:white;
+      box-shadow: 0 16px 30px rgba(255, 95, 162, .28);
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,.72);
+      color:var(--text);
+      border:1px solid var(--border);
+      box-shadow: 0 12px 26px rgba(59,43,51,.08);
+    }
+    .btn small{ opacity:.9; font-weight:700; }
+
+    /* Card */
+    .card{
+      border:1px solid var(--border);
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-inner{ padding: 18px; }
+
+    .screen{ display:none; }
+    .screen.active{ display:block; }
+
+    /* Intro */
+    .hero{ padding: 20px 18px 8px; position:relative; }
+    .hero h1{
+      margin:0;
+      font-size: clamp(24px, 4vw, 40px);
+      letter-spacing:.2px;
+      line-height:1.15;
+    }
+    .hero p{
+      margin:10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 76ch;
+    }
+    .hero .highlight{
+      display:inline-block;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: rgba(255,95,162,.12);
+      color: #7a2c4a;
+      border: 1px solid rgba(255,95,162,.18);
+      font-weight:750;
+    }
+
+    .big-quote{
+      margin-top:14px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      border:1px dashed rgba(255,95,162,.35);
+      background: rgba(255,255,255,.62);
+      color:#5a3b48;
+      line-height:1.6;
+      box-shadow: 0 10px 25px rgba(255,95,162,.09);
+      font-size:14px;
+    }
+    .big-quote b{ color:#3b2b33; }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:16px;
+    }
+
+    .mini{
+      display:grid;
+      gap:10px;
+      grid-template-columns: 1fr;
+      padding: 0 18px 18px;
+    }
+
+    .pill-row{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin-top: 8px;
+    }
+    .pill{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.66);
+      color: var(--muted);
+      font-size: 11.5px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+    .pill .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      box-shadow: 0 6px 14px rgba(255,95,162,.25);
+      flex:0 0 auto;
+    }
+
+    /* Journey */
+    .journey-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      padding: 16px 18px 0;
+    }
+    .journey-head h2{
+      margin:0;
+      font-size: 19px;
+    }
+    .journey-head p{
+      margin:6px 0 0;
+      color: var(--muted);
+      line-height:1.6;
+      font-size: 13px;
+      max-width: 70ch;
+    }
+
+    .progress{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.66);
+      box-shadow: 0 10px 25px rgba(59,43,51,.06);
+      min-width: 220px;
+    }
+    .bar{
+      height:10px;
+      width: 120px;
+      border-radius: 999px;
+      background: rgba(255,95,162,.13);
+      overflow:hidden;
+      border:1px solid rgba(255,95,162,.22);
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      width: 0%;
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+    .progress span{
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .game-grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+      padding: 14px 18px 18px;
+    }
+    .game-card{
+      grid-column: span 12;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.70);
+      border-radius: 18px;
+      box-shadow: 0 14px 30px rgba(255,95,162,.10);
+      overflow:hidden;
+    }
+    @media (min-width: 900px){
+      .game-card{ grid-column: span 4; }
+    }
+    .game-card .top{
+      padding: 14px 14px 10px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .badge{
+      font-size:11px;
+      font-weight:800;
+      color:#7a2c4a;
+      border:1px solid rgba(255,95,162,.25);
+      background: rgba(255,95,162,.12);
+      padding: 7px 10px;
+      border-radius: 999px;
+      white-space:nowrap;
+      display:inline-block;
+    }
+    .game-card h3{
+      margin: 4px 0 0;
+      font-size: 15px;
+      line-height:1.25;
+    }
+    .game-card p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height:1.55;
+      font-size: 12.4px;
+    }
+    .game-card .body{ padding: 0 14px 14px; }
+
+    /* Modal / Panel */
+    .panel{
+      position:fixed;
+      inset:0;
+      background: rgba(59,43,51,.35);
+      display:none;
+      place-items:center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .panel.active{ display:grid; }
+    .panel .box{
+      width: min(940px, 100%);
+      max-height: min(90vh, 900px);
+      overflow:auto;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 208, 228, .9);
+      background: radial-gradient(1200px 900px at 20% 10%, rgba(255,255,255,.95), rgba(255,255,255,.80)),
+                  linear-gradient(135deg, rgba(255,95,162,.10), rgba(255,255,255,.0));
+      box-shadow: 0 30px 80px rgba(0,0,0,.18);
+      position:relative;
+      -webkit-overflow-scrolling: touch;
+    }
+    .panel .box header{
+      margin:0;
+      padding: 14px 16px;
+      border-bottom:1px solid rgba(255,95,162,.18);
+      background: rgba(255,255,255,.75);
+      position:sticky;
+      top:0;
+      z-index:2;
+      backdrop-filter: blur(10px);
+    }
+    .panel .box header .left{
+      display:flex; flex-direction:column; gap:4px;
+      min-width:0;
+    }
+    .panel .box header h3{
+      margin:0;
+      font-size:16px;
+      line-height:1.25;
+    }
+    .panel .box header p{
+      margin:0;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.45;
+      max-width:80ch;
+    }
+    .panel .box header .right{
+      display:flex; align-items:center; gap:10px;
+    }
+    .close{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.75);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight:800;
+      box-shadow: 0 12px 26px rgba(59,43,51,.08);
+    }
+    .panel .content{
+      padding: 14px 16px 16px;
+      display:grid;
+      gap:12px;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 14px;
+      z-index: 60;
+      width:min(680px, calc(100% - 20px));
+      background: rgba(255,255,255,.9);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.18);
+      padding: 12px;
+      display:none;
+      backdrop-filter: blur(10px);
+    }
+    .toast.active{ display:block; animation: pop .18s ease-out; }
+    @keyframes pop{
+      from{ transform: translateX(-50%) translateY(8px); opacity:0; }
+      to{ transform: translateX(-50%) translateY(0); opacity:1; }
+    }
+    .toast .row{
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .toast .icon{
+      width:38px; height:38px;
+      border-radius: 14px;
+      border:1px solid rgba(255,95,162,.22);
+      background: rgba(255,95,162,.10);
+      display:grid; place-items:center;
+      flex: 0 0 auto;
+      color:#7a2c4a;
+      font-size:18px;
+    }
+    .toast .text{
+      display:flex; flex-direction:column; gap:4px;
+      min-width: 0;
+      padding-right:4px;
+    }
+    .toast .text b{ font-size: 13.5px; }
+    .toast .text span{
+      color: var(--muted);
+      font-size: 13px;
+      line-height:1.45;
+      word-wrap:break-word;
+    }
+    .toast .x{
+      margin-left:auto;
+      border:0;
+      background:transparent;
+      cursor:pointer;
+      font-weight:900;
+      font-size: 18px;
+      padding: 2px 6px;
+      color: #7a2c4a;
+      opacity:.8;
+    }
+
+    /* Shared game widgets */
+    .game-shell{
+      border:1px solid rgba(255,95,162,.22);
+      background:
+        radial-gradient(900px 650px at 30% 20%, rgba(255,255,255,.95), rgba(255,233,244,.72)),
+        linear-gradient(135deg, rgba(255,95,162,.08), rgba(255,255,255,0));
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(255,95,162,.11);
+      padding: 14px;
+    }
+    .arena-hud{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .stat{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 12px 26px rgba(59,43,51,.08);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .stat b{ color:var(--text); }
+
+    /* Word builder game */
+    .builder-wrap{
+      display:grid;
+      gap:12px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 760px){
+      .builder-wrap{
+        grid-template-columns: 1.2fr .8fr;
+        align-items:start;
+      }
+    }
+
+    .slots{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      justify-content:center;
+      min-height: 58px;
+      padding: 10px;
+      border-radius: 16px;
+      border:1px dashed rgba(255,95,162,.35);
+      background: rgba(255,255,255,.65);
+    }
+    .slot-cell{
+      min-width: 40px;
+      height: 42px;
+      border-radius: 12px;
+      border:1px solid rgba(255,95,162,.22);
+      background: rgba(255,255,255,.82);
+      display:grid; place-items:center;
+      font-weight:900;
+      color:#7a2c4a;
+      box-shadow: 0 10px 20px rgba(255,95,162,.08);
+      padding: 0 8px;
+    }
+    .slot-cell.filled{
+      background: linear-gradient(135deg, rgba(255,95,162,.12), rgba(255,255,255,.95));
+    }
+
+    .tile-board{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      justify-content:center;
+      padding: 10px;
+      border-radius: 16px;
+      border:1px solid rgba(255,95,162,.18);
+      background: rgba(255,255,255,.62);
+      min-height: 64px;
+    }
+    .tile{
+      appearance:none;
+      border:1px solid rgba(255,95,162,.22);
+      background: rgba(255,255,255,.85);
+      color: var(--text);
+      border-radius: 12px;
+      min-height: 42px;
+      min-width: 42px;
+      padding: 8px 12px;
+      font-weight: 800;
+      cursor:pointer;
+      box-shadow: 0 12px 24px rgba(255,95,162,.10);
+      transition: transform .12s ease, opacity .12s ease, filter .12s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tile:active{ transform: scale(.98); }
+    .tile[disabled]{
+      opacity:.45;
+      cursor:not-allowed;
+      filter: grayscale(.2);
+    }
+
+    .builder-side{
+      display:grid;
+      gap:10px;
+    }
+    .boxlet{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.72);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 12px 26px rgba(59,43,51,.07);
+    }
+    .boxlet h4{ margin:0; font-size: 13.5px; }
+    .boxlet p{ margin:6px 0 0; color:var(--muted); line-height:1.55; font-size: 12.5px; }
+
+    .action-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    /* Memory game */
+    .memory-wrap{
+      display:grid;
+      gap:12px;
+      grid-template-columns: 1fr;
+    }
+    .memory-grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:8px;
+      padding: 10px;
+      border-radius: 18px;
+      border:1px solid rgba(255,95,162,.18);
+      background: rgba(255,255,255,.62);
+    }
+    @media (max-width: 430px){
+      .memory-grid{ gap:7px; }
+    }
+    .memory-card{
+      appearance:none;
+      border:1px solid rgba(255,95,162,.22);
+      border-radius: 14px;
+      background: rgba(255,255,255,.84);
+      min-height: 66px;
+      box-shadow: 0 10px 22px rgba(255,95,162,.10);
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+      padding:0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .memory-card:active{ transform: scale(.98); }
+    .memory-card .face{
+      position:absolute; inset:0;
+      display:grid; place-items:center;
+      font-weight:900;
+      transition: opacity .18s ease, transform .18s ease;
+      font-size: clamp(20px, 5vw, 26px);
+    }
+    .memory-card .back{
+      background: linear-gradient(135deg, rgba(255,95,162,.16), rgba(255,255,255,.9));
+      color:#7a2c4a;
+      opacity:1;
+    }
+    .memory-card .front{
+      background: rgba(255,255,255,.9);
+      color:#ff3f8f;
+      opacity:0;
+      transform: scale(.94);
+    }
+    .memory-card.flipped .back{
+      opacity:0;
+      transform: scale(.96);
+    }
+    .memory-card.flipped .front{
+      opacity:1;
+      transform: scale(1);
+    }
+    .memory-card.matched{
+      border-color: rgba(52,178,122,.34);
+      box-shadow: 0 12px 26px rgba(52,178,122,.15);
+    }
+    .memory-card.matched .front{
+      color: var(--ok);
+    }
+
+    /* End */
+    .end{ padding: 18px 18px 20px; }
+    .end h2{ margin:0; font-size: 22px; }
+    .end p{
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+      max-width: 85ch;
+    }
+    .end .letter{
+      margin-top: 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,95,162,.22);
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 18px 40px rgba(255,95,162,.11);
+      padding: 16px 14px;
+      color:#4a303c;
+      font-size:14px;
+      line-height:1.75;
+    }
+    .end .letter strong{ color:#2f2228; }
+    .end .footer{
+      margin-top: 14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .muted{ color:var(--muted); }
+    .tiny-note{
+      font-size:11.5px;
+      color:var(--muted);
+      line-height:1.45;
+    }
+
+    @media (max-width: 640px){
+      .top-actions{ width:100%; justify-content:flex-start; }
+      .hero-actions .btn{ flex:1 1 auto; justify-content:center; }
+      .progress{ width:100%; }
+      .bar{ flex:1; width:auto; }
+      .game-card .top{ flex-direction:column; }
+      .game-card .top > .btn{ align-self:flex-start; }
+      .panel .content{ padding: 12px; }
+      .panel .box header{ padding: 12px; }
+      .close{ padding:8px 10px; }
+      .slot-cell{ min-width: 34px; height: 38px; }
+      .tile{ min-height: 40px; min-width: 38px; padding: 8px 10px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .sparkle{ animation:none !important; display:none; }
+      *{ scroll-behavior:auto !important; }
+      .memory-card .face{ transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background music (best-effort autoplay; phones may require first tap) -->
+  <audio id="bgMusic" autoplay loop playsinline preload="auto">
+    <source src="./Frank Ocean.mp3" type="audio/mpeg">
+    <source src="./Frank Ocean.m4a" type="audio/mp4">
+    <source src="./Frank Ocean.wav" type="audio/wav">
+  </audio>
+
+  <div class="sparkles" aria-hidden="true" id="sparkles"></div>
+
+  <div class="wrap">
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"><span>✿</span></div>
+          <div class="titleblock">
+            <div class="t">Pink & Peaceful Journey</div>
+            <div class="s">A cozy healing page made with love, courage, and softness.</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="chip" title="This page is designed to feel soft and safe.">
+            <span>🌸</span> <b>Theme</b> Pink & White
+          </div>
+          <button class="btn btn-ghost" id="btnMusic" type="button" title="Toggle music">
+            🎵 <small id="musicLabel">Music</small>
+          </button>
+          <button class="btn btn-ghost" id="btnShowBlessings" type="button" title="Open a small blessing drawer">
+            💗 <small>Quick Blessing</small>
+          </button>
+        </div>
+      </header>
+
+      <!-- INTRO -->
+      <section class="card screen active" id="screenIntro" aria-label="Intro screen">
+        <div class="hero">
+          <h1>A gentle place for a gentle woman ✨</h1>
+          <p>
+            This is a soft, warm corner of the internet—made for <span class="highlight">her</span>—to breathe, smile,
+            and remember that she is not alone. When days feel heavy and the world feels loud, it helps to have a
+            small peaceful space that says: <b>“You are safe in this moment. You are loved. You are stronger than you feel.”</b>
+            <br><br>
+            She has walked through so much already. She has faced storms before—and she didn’t just survive,
+            she learned, she grew, and she kept her light. This journey is here to gently remind her that the same strength
+            is still inside her right now, steady and shining, even on the days she feels tired.
+          </p>
+
+          <div class="big-quote">
+            <b>Soft reminders to hold close:</b><br>
+            • Everything happens for a reason, even when the reason is still unfolding.<br>
+            • What God wrote for us will never miss us—and what misses us was never meant to stay.<br>
+            • God gives His strongest battles to His strongest soldiers—because He knows what your heart can carry.<br>
+            • Your people are still here for you, cheering you on with love, prayers, and hope—always.
+          </div>
+
+          <div class="pill-row" aria-label="Journey features">
+            <div class="pill"><span class="dot"></span> for the cutest marouh</div>
+            <div class="pill"><span class="dot"></span> the smartest architect</div>
+            <div class="pill"><span class="dot"></span> afyen faracha</div>
+            <div class="pill"><span class="dot"></span> the most beautiful tulip</div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="btnStart" type="button">🌷 Start the Journey</button>
+            <button class="btn btn-ghost" id="btnQuickCalm" type="button">🤍 Quick calm message</button>
+          </div>
+        </div>
+
+        <div class="mini card-inner">
+          <div class="muted" style="font-size:13px; line-height:1.6;">
+            <b>heyy 💗</b><br>
+             If music doesn’t start on phone, one tap anywhere usually starts it.
+          </div>
+        </div>
+      </section>
+
+      <!-- JOURNEY -->
+      <section class="card screen" id="screenJourney" aria-label="Journey screen">
+        <div class="journey-head">
+          <div>
+            <h2>Your Cozy Healing Journey</h2>
+            <p>
+              Three gentle games, three calming wins. Two are nickname/word games made just for her, and the middle one
+              is a creative memory game full of soft encouragement.
+            </p>
+          </div>
+          <div class="progress" aria-label="Progress">
+            <div class="bar" aria-hidden="true"><i id="progressFill"></i></div>
+            <span><b id="progressText">0</b>/3 steps completed</span>
+          </div>
+        </div>
+
+        <div class="game-grid">
+          <article class="game-card">
+            <div class="top">
+              <div>
+                <div class="badge">Game 1 • Word Bloom</div>
+                <h3>Spell “MAROUH”</h3>
+                <p>Tap letters to build her sweet nickname. Every correct step gives a loving reminder.</p>
+              </div>
+              <button class="btn btn-primary" type="button" data-open="g1">💞 Play</button>
+            </div>
+            <div class="body">
+              <div class="muted" style="font-size:12.5px; line-height:1.55;">
+                Goal: complete the word <b>MAROUH</b>.
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="top">
+              <div>
+                <div class="badge">Game 2 • Creative</div>
+                <h3>Moonlight Memory Match</h3>
+                <p>Flip soft cards and match pairs. Each match gives peace, courage, and gentle cheering.</p>
+              </div>
+              <button class="btn btn-primary" type="button" data-open="g2">🌙 Play</button>
+            </div>
+            <div class="body">
+              <div class="muted" style="font-size:12.5px; line-height:1.55;">
+                Goal: match <b>6 pairs</b>. Touch-friendly for phone.
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="top">
+              <div>
+                <div class="badge">Game 3 • Word Garden</div>
+                <h3>FARACHA + “THE MOST BEAUTIFUL TULIP”</h3>
+                <p>First spell “FARACHA”, then arrange the phrase “THE MOST BEAUTIFUL TULIP”.</p>
+              </div>
+              <button class="btn btn-primary" type="button" data-open="g3">🌷 Play</button>
+            </div>
+            <div class="body">
+              <div class="muted" style="font-size:12.5px; line-height:1.55;">
+                Goal: finish both word steps and unlock the long final letter.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card-inner" style="padding-top:0;">
+          <div class="muted" style="font-size:13px; line-height:1.6;">
+            Tip: pause after each message and let it land. Her heart deserves softness, safety, and peace.
+          </div>
+        </div>
+      </section>
+
+      <!-- END -->
+      <section class="card screen" id="screenEnd" aria-label="Ending screen">
+        <div class="end">
+          <h2>You made it. And I’m so proud of you. 💗</h2>
+          <p>
+            You completed every step of this gentle journey. That’s not “small”—that’s proof that you can still choose
+            softness and hope, even when life feels heavy.
+          </p>
+
+          <div class="letter" id="finalLetter" aria-label="Long caring letter"></div>
+
+          <div class="footer">
+            <button class="btn btn-primary" id="btnReplay" type="button">🔁 Replay the Journey</button>
+            <button class="btn btn-ghost" id="btnCopyLetter" type="button"></button>
+          </div>
+
+          <p class="muted" style="margin-top:12px;">
+            If at any moment she feels overwhelmed, it’s okay to take a break, drink water,
+            and reach out to someone she trusts. She doesn’t have to carry everything alone.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <div class="box">
+      <header>
+        <div class="left">
+          <h3 id="panelTitle">Game</h3>
+          <p id="panelDesc">Description</p>
+        </div>
+        <div class="right">
+          <button class="close" id="btnClosePanel" type="button" aria-label="Close">✕ Close</button>
+        </div>
+      </header>
+      <div class="content" id="panelContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="row">
+      <div class="icon" id="toastIcon" aria-hidden="true">💗</div>
+      <div class="text">
+        <b id="toastTitle">A gentle reminder</b>
+        <span id="toastBody">Text</span>
+      </div>
+      <button class="x" id="toastClose" aria-label="Dismiss">×</button>
+    </div>
+  </div>
+
+  <script>
+    /***********************
+     * Cozy Healing Journey
+     * Single-file HTML/CSS/JS
+     ***********************/
+
+    // Screens
+    const screenIntro = document.getElementById("screenIntro");
+    const screenJourney = document.getElementById("screenJourney");
+    const screenEnd = document.getElementById("screenEnd");
+
+    // Buttons
+    const btnStart = document.getElementById("btnStart");
+    const btnQuickCalm = document.getElementById("btnQuickCalm");
+    const btnReplay = document.getElementById("btnReplay");
+    const btnCopyLetter = document.getElementById("btnCopyLetter");
+    const btnShowBlessings = document.getElementById("btnShowBlessings");
+    const btnMusic = document.getElementById("btnMusic");
+    const musicLabel = document.getElementById("musicLabel");
+
+    // Audio
+    const bgMusic = document.getElementById("bgMusic");
+
+    // Progress
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    // Panel
+    const panel = document.getElementById("panel");
+    const panelTitle = document.getElementById("panelTitle");
+    const panelDesc = document.getElementById("panelDesc");
+    const panelContent = document.getElementById("panelContent");
+    const btnClosePanel = document.getElementById("btnClosePanel");
+
+    // Toast
+    const toast = document.getElementById("toast");
+    const toastTitle = document.getElementById("toastTitle");
+    const toastBody = document.getElementById("toastBody");
+    const toastIcon = document.getElementById("toastIcon");
+    const toastClose = document.getElementById("toastClose");
+
+    // Final letter
+    const finalLetter = document.getElementById("finalLetter");
+
+    // State
+    let completed = { g1:false, g2:false, g3:false };
+    let completedCount = 0;
+    let toastTimer = null;
+
+    // Gentle phrases
+    const courageMessages = [
+      { title: "You’re stronger than this moment", body: "Breathe… you’ve walked through hard days before, and you will pass this too—step by step, with grace.", icon:"🌷" },
+      { title: "God’s plan is never late", body: "What God wrote for you will arrive in the right time. Your story is still unfolding with mercy and goodness.", icon:"🤍" },
+      { title: "Your heart is brave", body: "Even when you feel tired, your heart is still choosing life. That is real strength.", icon:"💗" },
+      { title: "You are not alone", body: "Your people are still here for you—praying for you, cheering for you, and wishing you peace in every breath.", icon:"🫶" },
+      { title: "Everything happens for a reason", body: "Some reasons take time to understand, but your life is not random. There is meaning, even inside the pauses.", icon:"✨" },
+      { title: "Strong soldiers have soft hearts", body: "God gives His strongest battles to His strongest soldiers—because He knows what you can carry, and He never abandons you.", icon:"🛡️" },
+      { title: "Peace is allowed", body: "You’re allowed to rest. You’re allowed to feel calm. You’re allowed to be gentle with yourself.", icon:"🌙" },
+      { title: "You are beautifully resilient", body: "Look how far you’ve come. Your courage has a quiet glow that never truly fades.", icon:"🌸" },
+      { title: "One breath at a time", body: "The future can wait for a moment. Right now, just breathe… and let your shoulders soften.", icon:"🌬️" },
+      { title: "Your light is precious", body: "The world needs your kindness. Protect your peace the way you protect something beautiful.", icon:"🕯️" }
+    ];
+
+    const blessingDrawer = [
+      "May God wrap your heart in peace and protect you with gentle mercy.",
+      "May every fear soften, and every step become lighter.",
+      "May your nights be calm, and your mornings bring hope.",
+      "May you feel surrounded by love—near and far.",
+      "May what is meant for you reach you safely, and what is not meant for you pass quietly."
+    ];
+
+    function randItem(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+    function shuffle(arr){
+      const a = [...arr];
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg){
+      toastTitle.textContent = msg.title;
+      toastBody.textContent = msg.body;
+      toastIcon.textContent = msg.icon || "💗";
+      toast.classList.add("active");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("active"), 5000);
+    }
+
+    function showScreen(which){
+      [screenIntro, screenJourney, screenEnd].forEach(s => s.classList.remove("active"));
+      which.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateProgress(){
+      completedCount = (completed.g1?1:0) + (completed.g2?1:0) + (completed.g3?1:0);
+      progressText.textContent = String(completedCount);
+      progressFill.style.width = (completedCount/3*100) + "%";
+
+      if(completedCount === 3){
+        setTimeout(() => {
+          finalLetter.innerHTML = buildFinalLetter();
+          showScreen(screenEnd);
+          showToast({ title:"You did it ✨", body:"Three gentle wins. Three calm moments. You deserve this softness.", icon:"🌸" });
+        }, 450);
+      }
+    }
+
+    function markComplete(key){
+      if(completed[key]) return;
+      completed[key] = true;
+      updateProgress();
+      showToast({ title:"Step completed 💗", body:"You’re doing so well. Let this win feel warm in your chest for a moment.", icon:"🏆" });
+    }
+
+    function openPanel({title, desc, contentBuilder}){
+      panelTitle.textContent = title;
+      panelDesc.textContent = desc;
+      panelContent.innerHTML = "";
+      contentBuilder(panelContent);
+      panel.classList.add("active");
+      setTimeout(() => btnClosePanel.focus(), 0);
+    }
+
+    function closePanel(){
+      panel.classList.remove("active");
+      panelContent.innerHTML = "";
+    }
+
+    // Final long letter
+    function buildFinalLetter(){
+      return `
+        <p><strong>My beautiful, strong soul</strong>—please read this slowly, like a warm blanket being placed on your shoulders.</p>
+
+        <p>
+          I want you to remember something that is always true: you are not defined by the heaviness around you.
+          You are defined by the tenderness inside you—the way you keep your heart soft even when life tries to harden it,
+          the way you keep showing up even when you are tired, the way you keep believing that better days exist even when you can’t see them yet.
+          That is rare. That is precious. That is you.
+        </p>
+
+        <p>
+          You have already been through so much. And look at you—still here, still shining, still trying, still loving.
+          That’s not luck. That’s resilience. That’s courage. That’s the strength God placed in you for moments exactly like this.
+          Sometimes the strongest people don’t feel “strong” at all—they just keep going gently, patiently, breath by breath.
+          And that kind of strength is holy.
+        </p>
+
+        <p>
+          If your heart feels heavy, it doesn’t mean you are failing. It means you are human.
+          So be kind to yourself the way you would be kind to someone you love.
+          Rest when you can. Drink water. Eat something warm if possible. Wrap yourself in softness.
+          And when your thoughts get loud, come back to a simple truth:
+          <strong>what God wrote for you will not miss you</strong>.
+          What is meant for you will find you, in the right time, in the right way—without you having to break yourself to earn it.
+        </p>
+
+        <p>
+          And please, never forget: <strong>your people are still here for you</strong>.
+          Even when they are far, their prayers can travel.
+          Their love can travel.
+          Their hope for you can travel.
+          You are carried in hearts you might not even realize.
+          You are wished well in quiet moments and whispered prayers.
+          You are loved more than you know.
+        </p>
+
+        <p>
+          So tonight (or whenever you read this), let your shoulders drop just a little.
+          Let your jaw relax.
+          Let your breath become slower.
+          You don’t have to solve everything right now.
+          You don’t have to be perfect.
+          You only have to take the next gentle step—and the next.
+          And if you stumble, you are still brave.
+          If you cry, you are still brave.
+          If you rest, you are still brave.
+        </p>
+
+        <p>
+          <strong>May God fill your days with protection, your nights with calm, and your heart with a peace that feels like home.</strong>
+          May you receive good news. May doors open. May fear soften into trust.
+          And may you look back one day and realize: you passed this—just like you passed the hard things before—
+          with grace, with faith, and with a light that never stopped being yours.
+        </p>
+
+        <p>
+          And to the cutest <strong>marouh</strong>, the sweet <strong>faracha</strong>, the smartest architect, and the
+          <strong>most beautiful tulip</strong>—your softness is not weakness, your kindness is not small,
+          and your courage is not temporary. You carry beauty and strength together, and that is something truly special.
+          The world may feel heavy sometimes, but your soul still knows how to bloom. Keep going gently. Keep going beautifully.
+        </p>
+
+        <p><strong>You are beautiful. You are strong. You are loved. And you will be okay—In shaa Allah.</strong> 🤍🌸</p>
+      `;
+    }
+
+    // Sparkles background
+    (function makeSparkles(){
+      const host = document.getElementById("sparkles");
+      const count = 24;
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(reduceMotion) return;
+
+      for(let i=0;i<count;i++){
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = (Math.random()*100) + "vw";
+        s.style.top = (100 + Math.random()*40) + "vh";
+        s.style.width = (7 + Math.random()*10) + "px";
+        s.style.height = s.style.width;
+        const dur = 10 + Math.random()*18;
+        s.style.animationDuration = dur + "s";
+        s.style.animationDelay = (-Math.random()*dur) + "s";
+        s.style.opacity = (0.35 + Math.random()*0.35).toFixed(2);
+        host.appendChild(s);
+      }
+    })();
+
+    // Music controls (best effort autoplay)
+    function updateMusicUI(){
+      if(!bgMusic) return;
+      const on = !bgMusic.paused;
+      musicLabel.textContent = on ? "Music On" : "Music Off";
+      btnMusic.innerHTML = (on ? "🎵" : "🔇") + ` <small id="musicLabel">${on ? "Music On" : "Music Off"}</small>`;
+    }
+
+    async function tryPlayMusic(showFailToast=false){
+      if(!bgMusic) return false;
+      try{
+        bgMusic.volume = 0.35;
+        await bgMusic.play();
+        updateMusicUI();
+        return true;
+      }catch(err){
+        updateMusicUI();
+        if(showFailToast){
+          showToast({
+            title: "Tap once for music 🎵",
+            body: "Some phone browsers block autoplay until the first touch. Tap the music button or anywhere to start it.",
+            icon: "📱"
+          });
+        }
+        return false;
+      }
+    }
+
+    if(bgMusic){
+      // try immediately
+      setTimeout(() => tryPlayMusic(false), 150);
+
+      // retry on first interaction (important for phones)
+      const unlockAudio = async () => {
+        await tryPlayMusic(false);
+        document.removeEventListener("touchstart", unlockAudio);
+        document.removeEventListener("click", unlockAudio);
+        document.removeEventListener("keydown", unlockAudio);
+      };
+      document.addEventListener("touchstart", unlockAudio, { passive:true, once:true });
+      document.addEventListener("click", unlockAudio, { once:true });
+      document.addEventListener("keydown", unlockAudio, { once:true });
+    }
+
+    btnMusic.addEventListener("click", async () => {
+      if(!bgMusic) return;
+      if(bgMusic.paused){
+        const ok = await tryPlayMusic(true);
+        if(ok){
+          showToast({ title:"Music started 🎵", body:"A soft background soundtrack is now playing.", icon:"🌸" });
+        }
+      }else{
+        bgMusic.pause();
+        updateMusicUI();
+        showToast({ title:"Music paused", body:"You can turn it back on any time.", icon:"🤍" });
+      }
+    });
+
+    // General event wiring
+    btnStart.addEventListener("click", () => {
+      showScreen(screenJourney);
+      showToast({ title:"Welcome to your calm journey", body:"Take your time. You’re safe in this moment. Let’s go gently.", icon:"🌷" });
+      tryPlayMusic(false);
+    });
+
+    btnQuickCalm.addEventListener("click", () => {
+      showToast({ title:"Quick calm 🤍", body:"Inhale gently… exhale slowly… you are safe in this moment, and you are deeply loved.", icon:"🌬️" });
+      tryPlayMusic(false);
+    });
+
+    btnReplay.addEventListener("click", () => {
+      completed = { g1:false, g2:false, g3:false };
+      updateProgress();
+      showScreen(screenIntro);
+      showToast({ title:"Fresh start", body:"Same softness, new moment. Whenever you’re ready, begin again.", icon:"💞" });
+    });
+
+    btnCopyLetter.addEventListener("click", async () => {
+      const text = finalLetter.innerText.trim();
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast({ title:"Copied 🤍", body:"The caring letter is copied. You can paste it anywhere she can read it.", icon:"📋" });
+      }catch(e){
+        showToast({ title:"Copy didn’t work", body:"Your browser may block clipboard access. You can manually select and copy the text.", icon:"⚠️" });
+      }
+    });
+
+    btnShowBlessings.addEventListener("click", () => {
+      showToast({ title:"A quick blessing", body: randItem(blessingDrawer), icon:"🤍" });
+    });
+
+    btnClosePanel.addEventListener("click", closePanel);
+    panel.addEventListener("click", (e) => { if(e.target === panel) closePanel(); });
+    window.addEventListener("keydown", (e) => {
+      if(e.key === "Escape" && panel.classList.contains("active")) closePanel();
+    });
+    toastClose.addEventListener("click", () => toast.classList.remove("active"));
+
+    document.querySelectorAll("[data-open]").forEach(btn => {
+      btn.addEventListener("click", () => openGame(btn.getAttribute("data-open")));
+    });
+
+    function openGame(which){
+      if(which === "g1") buildGameMarouh();
+      if(which === "g2") buildGameMemory();
+      if(which === "g3") buildGameFarachaTulip();
+    }
+
+    /***********************
+     * GAME 1: MAROUH Word Bloom
+     ***********************/
+    function buildGameMarouh(){
+      const target = ["M","A","R","O","U","H"];
+      openPanel({
+        title: "Word Bloom • MAROUH 💞",
+        desc: "Tap the letters in the correct order to spell MAROUH. This is touch-friendly and soft on both phone and PC.",
+        contentBuilder: (root) => {
+          const shell = document.createElement("div");
+          shell.className = "game-shell";
+
+          const layout = document.createElement("div");
+          layout.className = "builder-wrap";
+
+          const main = document.createElement("div");
+          const side = document.createElement("div");
+          side.className = "builder-side";
+
+          const title = document.createElement("div");
+          title.className = "boxlet";
+          title.innerHTML = `
+            <h4>Build the nickname</h4>
+            <p>Tap the letters in order to spell <b>MAROUH</b>. If you make a mistake, you can reset and try again—gently.</p>
+          `;
+
+          const slots = document.createElement("div");
+          slots.className = "slots";
+
+          const board = document.createElement("div");
+          board.className = "tile-board";
+
+          const actionRow = document.createElement("div");
+          actionRow.className = "action-row";
+          const btnBack = document.createElement("button");
+          btnBack.className = "btn btn-ghost";
+          btnBack.type = "button";
+          btnBack.textContent = "↩️ Back";
+          const btnReset = document.createElement("button");
+          btnReset.className = "btn btn-ghost";
+          btnReset.type = "button";
+          btnReset.textContent = "🔁 Reset";
+          actionRow.append(btnBack, btnReset);
+
+          const hud = document.createElement("div");
+          hud.className = "arena-hud";
+          const stat1 = document.createElement("div");
+          stat1.className = "stat";
+          stat1.innerHTML = `🌸 Letters placed: <b id="placed">0</b>/${target.length}`;
+          const stat2 = document.createElement("div");
+          stat2.className = "stat";
+          stat2.innerHTML = `💗 Encouragements: <b id="msgs">0</b>`;
+          hud.append(stat1, stat2);
+
+          const note = document.createElement("div");
+          note.className = "tiny-note";
+          note.textContent = "Tip: this is meant to feel sweet, not hard. Slow taps are perfect.";
+
+          main.append(slots, board, actionRow, hud, note);
+
+          const side2 = document.createElement("div");
+          side2.className = "boxlet";
+          side2.innerHTML = `
+            <h4>Little reminder</h4>
+            <p>
+              She has passed difficult things before, and she will pass this too—like she always does—with grace,
+              courage, and a heart that still knows how to bloom.
+            </p>
+          `;
+
+          side.append(title, side2);
+          layout.append(main, side);
+          shell.appendChild(layout);
+          root.appendChild(shell);
+
+          const placedEl = stat1.querySelector("#placed");
+          const msgsEl = stat2.querySelector("#msgs");
+
+          const pool = shuffle(target.map((ch, idx) => ({id:`m-${idx}`, text:ch})));
+          let selected = [];
+          let msgCount = 0;
+
+          function render(){
+            slots.innerHTML = "";
+            for(let i=0;i<target.length;i++){
+              const c = document.createElement("div");
+              c.className = "slot-cell" + (selected[i] ? " filled" : "");
+              c.textContent = selected[i]?.text || "•";
+              slots.appendChild(c);
+            }
+
+            board.innerHTML = "";
+            pool.forEach(item => {
+              const b = document.createElement("button");
+              b.className = "tile";
+              b.type = "button";
+              b.textContent = item.text;
+              const used = selected.some(s => s.id === item.id);
+              b.disabled = used;
+              b.addEventListener("click", () => {
+                if(used) return;
+                selected.push(item);
+                placedEl.textContent = String(selected.length);
+
+                if(selected.length <= target.length){
+                  const expected = target[selected.length - 1];
+                  if(item.text === expected){
+                    msgCount++;
+                    msgsEl.textContent = String(msgCount);
+                    showToast(randItem(courageMessages));
+                  }
+                }
+
+                check();
+                render();
+              });
+              board.appendChild(b);
+            });
+          }
+
+          function reset(){
+            selected = [];
+            placedEl.textContent = "0";
+            render();
+          }
+
+          function check(){
+            if(selected.length < target.length) return;
+            const user = selected.map(x=>x.text).join("");
+            const goal = target.join("");
+            if(user === goal){
+              showToast({ title:"Marouh completed 💞", body:"A beautiful nickname for a beautiful soul. Let that warmth stay with her.", icon:"🌷" });
+              markComplete("g1");
+              setTimeout(closePanel, 900);
+            }else{
+              showToast({ title:"Almost, gentle heart ✨", body:"That was a lovely try. Tap reset and build it again slowly: M-A-R-O-U-H.", icon:"🤍" });
+            }
+          }
+
+          btnBack.addEventListener("click", () => {
+            selected.pop();
+            placedEl.textContent = String(selected.length);
+            render();
+          });
+
+          btnReset.addEventListener("click", reset);
+
+          render();
+        }
+      });
+    }
+
+    /***********************
+     * GAME 2: Moonlight Memory Match (creative replacement)
+     ***********************/
+    function buildGameMemory(){
+      openPanel({
+        title: "Moonlight Memory Match 🌙",
+        desc: "Flip the cards and match the pairs. Every match gives a calm courage message. Made to feel soft and easy on phone.",
+        contentBuilder: (root) => {
+          const shell = document.createElement("div");
+          shell.className = "game-shell";
+
+          const wrap = document.createElement("div");
+          wrap.className = "memory-wrap";
+
+          const info = document.createElement("div");
+          info.className = "boxlet";
+          info.innerHTML = `
+            <h4>How to play</h4>
+            <p>
+              Tap two cards to reveal them. Match all <b>6 pairs</b>. There is no time pressure—only softness.
+            </p>
+          `;
+
+          const grid = document.createElement("div");
+          grid.className = "memory-grid";
+
+          const hud = document.createElement("div");
+          hud.className = "arena-hud";
+          const stat1 = document.createElement("div");
+          stat1.className = "stat";
+          stat1.innerHTML = `🌙 Pairs matched: <b id="pairs">0</b>/6`;
+          const stat2 = document.createElement("div");
+          stat2.className = "stat";
+          stat2.innerHTML = `💗 Moves: <b id="moves">0</b>`;
+          hud.append(stat1, stat2);
+
+          const controls = document.createElement("div");
+          controls.className = "action-row";
+          const btnRestart = document.createElement("button");
+          btnRestart.className = "btn btn-ghost";
+          btnRestart.type = "button";
+          btnRestart.textContent = "🔁 Restart game";
+          controls.append(btnRestart);
+
+          wrap.append(info, grid, hud, controls);
+          shell.appendChild(wrap);
+          root.appendChild(shell);
+
+          const pairsEl = stat1.querySelector("#pairs");
+          const movesEl = stat2.querySelector("#moves");
+
+          const symbols = ["🌸","🤍","✨","🫶","🌷","🕯️"];
+          let cards = [];
+          let opened = [];
+          let lock = false;
+          let matchedCount = 0;
+          let moves = 0;
+
+          function setup(){
+            grid.innerHTML = "";
+            opened = [];
+            lock = false;
+            matchedCount = 0;
+            moves = 0;
+            pairsEl.textContent = "0";
+            movesEl.textContent = "0";
+
+            const deck = shuffle([...symbols, ...symbols]).map((sym, idx) => ({
+              id: idx,
+              sym,
+              matched: false
+            }));
+            cards = deck;
+
+            cards.forEach(card => {
+              const btn = document.createElement("button");
+              btn.className = "memory-card";
+              btn.type = "button";
+              btn.setAttribute("aria-label", "Memory card");
+
+              const back = document.createElement("span");
+              back.className = "face back";
+              back.textContent = "✿";
+
+              const front = document.createElement("span");
+              front.className = "face front";
+              front.textContent = card.sym;
+
+              btn.append(back, front);
+              card.el = btn;
+
+              btn.addEventListener("click", () => onCardTap(card));
+              grid.appendChild(btn);
+            });
+          }
+
+          function onCardTap(card){
+            if(lock || card.matched) return;
+            if(opened.includes(card)) return;
+
+            card.el.classList.add("flipped");
+            opened.push(card);
+
+            if(opened.length < 2) return;
+
+            moves++;
+            movesEl.textContent = String(moves);
+
+            const [a,b] = opened;
+            if(a.sym === b.sym){
+              a.matched = true;
+              b.matched = true;
+              a.el.classList.add("matched");
+              b.el.classList.add("matched");
+              opened = [];
+              matchedCount++;
+              pairsEl.textContent = String(matchedCount);
+
+              showToast(randItem(courageMessages));
+
+              if(matchedCount === 6){
+                showToast({ title:"Memory complete 🌙", body:"Six beautiful matches. Your calm and focus made this feel like moonlight.", icon:"✨" });
+                markComplete("g2");
+                setTimeout(closePanel, 900);
+              }
+            }else{
+              lock = true;
+              setTimeout(() => {
+                a.el.classList.remove("flipped");
+                b.el.classList.remove("flipped");
+                opened = [];
+                lock = false;
+                showToast({ title:"Soft try 🤍", body:"No rush. You’re doing beautifully. Try another pair.", icon:"🌸" });
+              }, 700);
+            }
+          }
+
+          btnRestart.addEventListener("click", () => {
+            setup();
+            showToast({ title:"Restarted", body:"Fresh cards, same gentle energy.", icon:"💞" });
+          });
+
+          setup();
+        }
+      });
+    }
+
+    /***********************
+     * GAME 3: FARACHA + THE MOST BEAUTIFUL TULIP
+     ***********************/
+    function buildGameFarachaTulip(){
+      openPanel({
+        title: "Word Garden • FARACHA + Beautiful Tulip 🌷",
+        desc: "First spell FARACHA, then arrange the phrase THE MOST BEAUTIFUL TULIP. Two sweet word steps in one game.",
+        contentBuilder: (root) => {
+          const shell = document.createElement("div");
+          shell.className = "game-shell";
+
+          const wrapper = document.createElement("div");
+          wrapper.className = "builder-wrap";
+
+          const main = document.createElement("div");
+          const side = document.createElement("div");
+          side.className = "builder-side";
+
+          // Step cards
+          const stepBox = document.createElement("div");
+          stepBox.className = "boxlet";
+          stepBox.innerHTML = `
+            <h4>Word Garden steps</h4>
+            <p><b>Step 1:</b> Spell FARACHA<br><b>Step 2:</b> Arrange “THE MOST BEAUTIFUL TULIP”</p>
+          `;
+
+          const progressBox = document.createElement("div");
+          progressBox.className = "boxlet";
+          progressBox.innerHTML = `<h4>Garden progress</h4><p><span id="gardenProgress">0/2 done</span></p>`;
+
+          const comfortBox = document.createElement("div");
+          comfortBox.className = "boxlet";
+          comfortBox.innerHTML = `
+            <h4>Gentle reminder</h4>
+            <p>
+              She is still the same beautiful soul through every season—still bright, still worthy,
+              still deeply loved, and still able to bloom.
+            </p>
+          `;
+
+          side.append(stepBox, progressBox, comfortBox);
+
+          // --- Step 1 UI (FARACHA) ---
+          const s1Wrap = document.createElement("div");
+          s1Wrap.className = "boxlet";
+          s1Wrap.innerHTML = `<h4>Step 1 • Spell FARACHA</h4><p>Tap the letters in order. (There are repeated A letters — that’s okay!)</p>`;
+
+          const s1Slots = document.createElement("div");
+          s1Slots.className = "slots";
+          const s1Board = document.createElement("div");
+          s1Board.className = "tile-board";
+          const s1Actions = document.createElement("div");
+          s1Actions.className = "action-row";
+          const s1Back = document.createElement("button");
+          s1Back.className = "btn btn-ghost"; s1Back.type="button"; s1Back.textContent = "↩️ Back";
+          const s1Reset = document.createElement("button");
+          s1Reset.className = "btn btn-ghost"; s1Reset.type="button"; s1Reset.textContent = "🔁 Reset";
+          s1Actions.append(s1Back, s1Reset);
+
+          s1Wrap.append(s1Slots, s1Board, s1Actions);
+
+          // --- Step 2 UI (phrase) ---
+          const s2Wrap = document.createElement("div");
+          s2Wrap.className = "boxlet";
+          s2Wrap.style.display = "none";
+          s2Wrap.innerHTML = `<h4>Step 2 • Arrange the phrase</h4><p>Put the words in order: <b>THE MOST BEAUTIFUL TULIP</b></p>`;
+
+          const s2Slots = document.createElement("div");
+          s2Slots.className = "slots";
+          const s2Board = document.createElement("div");
+          s2Board.className = "tile-board";
+          const s2Actions = document.createElement("div");
+          s2Actions.className = "action-row";
+          const s2Back = document.createElement("button");
+          s2Back.className = "btn btn-ghost"; s2Back.type="button"; s2Back.textContent = "↩️ Back";
+          const s2Reset = document.createElement("button");
+          s2Reset.className = "btn btn-ghost"; s2Reset.type="button"; s2Reset.textContent = "🔁 Reset";
+          s2Actions.append(s2Back, s2Reset);
+          s2Wrap.append(s2Slots, s2Board, s2Actions);
+
+          const hud = document.createElement("div");
+          hud.className = "arena-hud";
+          const stat = document.createElement("div");
+          stat.className = "stat";
+          stat.innerHTML = `🌷 Word Garden done: <b id="wgDone">0</b>/2`;
+          hud.append(stat);
+
+          const note = document.createElement("div");
+          note.className = "tiny-note";
+          note.textContent = "Tip: if a try is wrong, reset gently and try again. This is a loving page, not a hard test.";
+
+          main.append(s1Wrap, s2Wrap, hud, note);
+          wrapper.append(main, side);
+          shell.appendChild(wrapper);
+          root.appendChild(shell);
+
+          const target1 = ["F","A","R","A","C","H","A"];
+          const target2 = ["THE","MOST","BEAUTIFUL","TULIP"];
+
+          let done = { s1:false, s2:false };
+          const gardenProgress = progressBox.querySelector("#gardenProgress");
+          const wgDone = stat.querySelector("#wgDone");
+
+          function updateGardenHud(){
+            const n = (done.s1?1:0) + (done.s2?1:0);
+            gardenProgress.textContent = `${n}/2 done`;
+            wgDone.textContent = String(n);
+            if(n === 2){
+              showToast({ title:"Word Garden complete 🌷", body:"Faracha and the most beautiful tulip—perfectly placed with love.", icon:"🌸" });
+              markComplete("g3");
+              setTimeout(closePanel, 900);
+            }
+          }
+
+          // generic builder renderer
+          function makeSequenceGame(opts){
+            const {
+              target,
+              slotsEl,
+              boardEl,
+              backBtn,
+              resetBtn,
+              onSuccess,
+              successToast,
+              wrongToast,
+              tokenMode = "letter"
+            } = opts;
+
+            const pool = shuffle(target.map((text, idx) => ({ id: `${tokenMode}-${idx}`, text })));
+            let selected = [];
+
+            function render(){
+              slotsEl.innerHTML = "";
+              target.forEach((_, i) => {
+                const d = document.createElement("div");
+                d.className = "slot-cell" + (selected[i] ? " filled" : "");
+                d.textContent = selected[i]?.text || "•";
+                if(tokenMode === "word"){
+                  d.style.minWidth = "unset";
+                  d.style.padding = "0 10px";
+                }
+                slotsEl.appendChild(d);
+              });
+
+              boardEl.innerHTML = "";
+              pool.forEach(item => {
+                const b = document.createElement("button");
+                b.className = "tile";
+                b.type = "button";
+                b.textContent = item.text;
+                if(tokenMode === "word"){
+                  b.style.minWidth = "unset";
+                  b.style.padding = "8px 12px";
+                }
+
+                const used = selected.some(s => s.id === item.id);
+                b.disabled = used;
+                b.addEventListener("click", () => {
+                  if(used) return;
+                  selected.push(item);
+
+                  // encouragement only if current token is correct
+                  const idx = selected.length - 1;
+                  if(item.text === target[idx]){
+                    showToast(randItem(courageMessages));
+                  }
+
+                  check();
+                  render();
+                });
+                boardEl.appendChild(b);
+              });
+            }
+
+            function reset(){
+              selected = [];
+              render();
+            }
+
+            function check(){
+              if(selected.length < target.length) return;
+              const ok = selected.every((s, i) => s.text === target[i]);
+              if(ok){
+                showToast(successToast);
+                onSuccess();
+              }else{
+                showToast(wrongToast);
+              }
+            }
+
+            backBtn.addEventListener("click", () => {
+              selected.pop();
+              render();
+            });
+
+            resetBtn.addEventListener("click", reset);
+
+            render();
+
+            return {
+              reset,
+              disable(){
+                Array.from(boardEl.querySelectorAll("button")).forEach(b => b.disabled = true);
+                backBtn.disabled = true;
+                resetBtn.disabled = true;
+              }
+            };
+          }
+
+          const step1Game = makeSequenceGame({
+            target: target1,
+            slotsEl: s1Slots,
+            boardEl: s1Board,
+            backBtn: s1Back,
+            resetBtn: s1Reset,
+            tokenMode: "letter",
+            successToast: { title:"FARACHA complete 🦋", body:"Such a soft beautiful nickname. Now unlock the tulip phrase.", icon:"🫶" },
+            wrongToast: { title:"Almost there ✨", body:"Lovely try. Reset gently and spell F-A-R-A-C-H-A.", icon:"🤍" },
+            onSuccess: () => {
+              if(done.s1) return;
+              done.s1 = true;
+              step1Game.disable();
+              s2Wrap.style.display = "block";
+              updateGardenHud();
+              s2Wrap.scrollIntoView({ behavior:"smooth", block:"center" });
+            }
+          });
+
+          const step2Game = makeSequenceGame({
+            target: target2,
+            slotsEl: s2Slots,
+            boardEl: s2Board,
+            backBtn: s2Back,
+            resetBtn: s2Reset,
+            tokenMode: "word",
+            successToast: { title:"The most beautiful tulip 🌷", body:"Perfectly arranged—just like the love behind this page.", icon:"🌸" },
+            wrongToast: { title:"Soft reset", body:"No worries at all. Try the phrase again: THE • MOST • BEAUTIFUL • TULIP.", icon:"🌙" },
+            onSuccess: () => {
+              if(done.s2) return;
+              done.s2 = true;
+              step2Game.disable();
+              updateGardenHud();
+            }
+          });
+
+          updateGardenHud();
+        }
+      });
+    }
+
+    // Init progress
+    updateProgress();
+
+    // Welcome toast
+    setTimeout(() => {
+      showToast({ title:"Hello, gentle heart", body:"This page is here to bring calm, courage, and softness—one moment at a time.", icon:"🌸" });
+      updateMusicUI();
+    }, 600);
+  </script>
+</body>
+</html>
